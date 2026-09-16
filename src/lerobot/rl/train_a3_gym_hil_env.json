@@ -1,0 +1,253 @@
+{
+    "output_dir": "/home/user/Test/hf/result/hil_serl/a3_sac",
+    "job_name": "a3_sac",
+    "resume": false,
+    "seed": 1000,
+    "num_workers": 4,
+    "batch_size": 256,
+    "steps": 100000,
+    "log_freq": 1,
+    "save_checkpoint": true,
+    "save_freq": 20000,
+    "wandb": {
+        "enable": false,
+        "project": "a3_hilserl",
+        "disable_artifact": true
+    },
+    "dataset": {
+        "repo_id": "hil_serl/a3_start_cropped_resized",
+        "root": null,
+        "use_imagenet_stats": false
+    },
+    "env": {
+        "type": "gym_manipulator",
+        "name": "real_robot",
+        "task": "a3_task",
+        "fps": 10,
+        "robot": {
+            "type": "a3_follower",
+            "addr": {
+                "right": "10.42.0.101"
+            },
+            "is_dual_arm": false,
+            "cameras": {
+                "top": {
+                    "type": "opencv",
+                    "index_or_path": "/dev/video0",
+                    "width": 640,
+                    "height": 480,
+                    "fps": 30,
+                    "auto_white_balance": false,
+                    "white_balance_temperature": 5000,
+                    "auto_exposure": false,
+                    "exposure_value": 105,
+                    "gain": 1
+                }
+            },
+            "move_mode": "pose"
+        },
+        "teleop": {
+            "type": "a3_leader",
+            "addr": {
+                "right": "10.42.0.101"
+            },
+            "is_dual_arm": false,
+            "move_mode": "pose"
+        },
+        "processor": {
+            "control_mode": "teleop",
+            "observation": {
+                "add_joint_velocity_to_observation": false,
+                "display_cameras": false
+            },
+            "image_preprocessing": {
+                "crop_params_dict": {
+                    "observation.images.top": [2, 183, 428, 277]
+                },
+                "resize_size": [128, 128]
+            },
+            "gripper": {
+                "use_gripper": true,
+                "gripper_penalty": 0.0
+            },
+            "reset": {
+                "fixed_reset_joint_positions": [
+                    0.025119,
+                    1.50232,
+                    -1.66991,
+                    -0.017738,
+                    1.36816,
+                    0.084498
+                ],
+                "fixed_reset_gripper_position": 0.08,
+                "reset_time_s": 5.0,
+                "control_time_s": 30.0,
+                "terminate_on_success": true
+            },
+            "inverse_kinematics": null,
+            "reward_classifier": null,
+            "max_gripper_pos": 0.08,
+            "end_effector_bounds": {
+                "min": [0.1971, -0.1792, 0.2263],
+                "max": [0.4958, 0.1223, 0.5079]
+            }
+        },
+        "features": {
+            "observation.images.top": {
+                "type": "VISUAL",
+                "shape": [3, 128, 128]
+            },
+            "observation.state": {
+                "type": "STATE",
+                "shape": [8]
+            },
+            "action": {
+                "type": "ACTION",
+                "shape": [8]
+            }
+        },
+        "features_map": {
+            "observation.images.top": "observation.images.top",
+            "observation.state": "observation.state",
+            "action": "action"
+        }
+    },
+    "policy": {
+        "type": "sac",
+        "n_obs_steps": 1,
+        "push_to_hub": false,
+        "repo_id": null,
+        "device": "cuda",
+        "storage_device": "cpu",
+        "use_amp": false,
+        "normalization_mapping": {
+            "VISUAL": "MEAN_STD",
+            "STATE": "MIN_MAX",
+            "ENV": "MIN_MAX",
+            "ACTION": "MIN_MAX"
+        },
+        "input_features": {
+            "observation.images.top": {
+                "type": "VISUAL",
+                "shape": [3, 128, 128]
+            },
+            "observation.state": {
+                "type": "STATE",
+                "shape": [8]
+            }
+        },
+        "output_features": {
+            "action": {
+                "type": "ACTION",
+                "shape": [8]
+            }
+        },
+        "dataset_stats": {
+            "observation.images.top": {
+                "mean": [0.485, 0.456, 0.406],
+                "std": [0.229, 0.224, 0.225]
+            },
+            "observation.state": {
+                "min": [
+                    0.2402310073375702,
+                    -0.08378689736127853,
+                    0.22680899500846863,
+                    0.9821979999542236,
+                    -0.05657900124788284,
+                    0.04114669933915138,
+                    -0.011780899949371815,
+                    0.0031285800505429506
+                ],
+                "max": [
+                    0.4406610131263733,
+                    0.06394100189208984,
+                    0.5239970088005066,
+                    0.9976180195808411,
+                    -0.006423510145395994,
+                    0.18572700023651123,
+                    0.07916399836540222,
+                    0.07702630013227463
+                ]
+            },
+            "action": {
+                "min": [
+                    -0.05,
+                    -0.05,
+                    -0.05,
+                    -0.2,
+                    -0.2,
+                    -0.2,
+                    -0.2,
+                    -0.02
+                ],
+                "max": [
+                    0.05,
+                    0.05,
+                    0.05,
+                    0.2,
+                    0.2,
+                    0.2,
+                    0.2,
+                    0.02
+                ]
+            }
+        },
+        "vision_encoder_name": "lerobot/resnet10",
+        "freeze_vision_encoder": true,
+        "image_encoder_hidden_dim": 32,
+        "image_embedding_pooling_dim": 8,
+        "shared_encoder": true,
+        "state_encoder_hidden_dim": 256,
+        "latent_dim": 64,
+        "num_discrete_actions": null,
+        "online_steps": 100000,
+        "online_buffer_capacity": 100000,
+        "offline_buffer_capacity": 100000,
+        "async_prefetch": false,
+        "online_step_before_learning": 100,
+        "policy_update_freq": 1,
+        "discount": 0.97,
+        "temperature_init": 0.01,
+        "target_entropy": null,
+        "use_backup_entropy": true,
+        "num_critics": 2,
+        "num_subsample_critics": null,
+        "critic_lr": 3e-4,
+        "actor_lr": 3e-4,
+        "temperature_lr": 3e-4,
+        "critic_target_update_weight": 0.005,
+        "utd_ratio": 2,
+        "grad_clip_norm": 10.0,
+        "use_torch_compile": true,
+        "critic_network_kwargs": {
+            "hidden_dims": [256, 256],
+            "activate_final": true,
+            "final_activation": null
+        },
+        "actor_network_kwargs": {
+            "hidden_dims": [256, 256],
+            "activate_final": true
+        },
+        "policy_kwargs": {
+            "use_tanh_squash": true,
+            "std_min": 1e-5,
+            "std_max": 5,
+            "init_final": 0.05
+        },
+        "discrete_critic_network_kwargs": {
+            "hidden_dims": [256, 256],
+            "activate_final": true,
+            "final_activation": null
+        },
+        "actor_learner_config": {
+            "learner_host": "127.0.0.1",
+            "learner_port": 50051,
+            "policy_parameters_push_frequency": 50,
+            "queue_get_timeout": 2
+        },
+        "concurrency": {
+            "actor": "threads",
+            "learner": "threads"
+        }
+    }
+}

@@ -1,0 +1,84 @@
+{
+    "env": {
+        "name": "a3_real_robot",
+        "task": "a3_task",
+        "fps": 10,
+        "robot": {
+            "type": "a3_follower",
+            "addr": {
+                "right": "10.42.0.101"
+            },
+            "is_dual_arm": false,
+            "cameras": {
+                "top": {
+                    "type": "opencv",
+                    "index_or_path": "/dev/video0",
+                    "width": 640,
+                    "height": 480,
+                    "fps": 30,
+                    "auto_white_balance": false,
+                    "white_balance_temperature": 5000,
+                    "auto_exposure": false,
+                    "exposure_value": 205,
+                    "gain": 1
+                }
+            },
+            "move_mode": "pose"
+        },
+        "teleop": {
+            "type": "a3_leader",
+            "addr": {
+                "right": "10.42.0.101"
+            },
+            "is_dual_arm": false,
+            "move_mode": "pose",
+            "enable_keyboard": true
+        },
+        "processor": {
+            "control_mode": "teleop",
+            "observation": {
+                "add_joint_velocity_to_observation": false,
+                "display_cameras": false
+            },
+            "image_preprocessing": null,
+            "gripper": {
+                "use_gripper": true,
+                "gripper_penalty": 0.0
+            },
+            "reset": {
+                "fixed_reset_joint_positions": [
+                    0.025119,
+                    1.50232,
+                    -1.66991,
+                    -0.017738,
+                    1.36816,
+                    0.084498
+                ],
+                "fixed_reset_gripper_position": 0.08,
+                "reset_time_s": 8.0,
+                "control_time_s": 30.0,
+                "terminate_on_success": true
+            },
+            "inverse_kinematics": null,
+            "reward_classifier": null,
+            "max_gripper_pos": 0.08,
+            "end_effector_bounds": {
+                "min": [0.1971, -0.1792, 0.2263],
+                "max": [0.4958, 0.1223, 0.5079]
+            }
+        },
+        "features": {},
+        "features_map": {}
+    },
+    "dataset": {
+        "repo_id": "hil_serl/a3_start",
+        "task": "pick and place",
+        "root": null,
+        "num_episodes_to_record": 16,
+        "replay_episode": null,
+        "push_to_hub": false
+    },
+    "mode": "record",
+    "device": "cuda",
+    "use_rerun": true
+}
