@@ -63,7 +63,7 @@ lerobot-record \
  --dataset.single_task="Pick up the block and place it." \
  --dataset.push_to_hub=false \
  --robot.enable_action=false \
- --robot.cameras=--robot.cameras='{right: {"type": "opencv", "index_or_path": "/dev/video0", "width": 640, "height": 480, "fps": 30, "auto_white_balance": False, "white_balance_temperature": 5000, "auto_exposure": False, "exposure_value": 300, "gain": 1}}' \
+ --robot.cameras='{right: {"type": "opencv", "index_or_path": "/dev/video0", "width": 640, "height": 480, "fps": 30, "auto_white_balance": False, "white_balance_temperature": 5000, "auto_exposure": False, "exposure_value": 300, "gain": 1}}' \
  --display_data=true
  ```
 
@@ -125,7 +125,7 @@ lerobot-record
   --dataset.single_task="Pick up the block and place it." \
   --policy.type=act \
   --policy.pretrained_path=/home/user/result/act/checkpoints/100000/pretrained_model \
-  --robot.cameras=--robot.cameras='{right: {"type": "opencv", "index_or_path": "/dev/video0", "width": 640, "height": 480, "fps": 30, "auto_white_balance": False, "white_balance_temperature": 5000, "auto_exposure": False, "exposure_value": 300, "gain": 1}}' \
+  --robot.cameras='{right: {"type": "opencv", "index_or_path": "/dev/video0", "width": 640, "height": 480, "fps": 30, "auto_white_balance": False, "white_balance_temperature": 5000, "auto_exposure": False, "exposure_value": 300, "gain": 1}}' \
   --display_data=true \
   --robot.move_mode="joint"   
  ```
@@ -179,7 +179,7 @@ lerobot-train \
     --dataset.push_to_hub=false \
     --policy.type=diffusion \
     --policy.pretrained_path=/home/user/result/diffusion/checkpoints/060000/pretrained_model \
-    --robot.cameras=--robot.cameras='{right: {"type": "opencv", "index_or_path": "/dev/video0", "width": 640, "height": 480, "fps": 30, "auto_white_balance": False, "white_balance_temperature": 5000, "auto_exposure": False, "exposure_value": 300, "gain": 1}}' \
+    --robot.cameras='{right: {"type": "opencv", "index_or_path": "/dev/video0", "width": 640, "height": 480, "fps": 30, "auto_white_balance": False, "white_balance_temperature": 5000, "auto_exposure": False, "exposure_value": 300, "gain": 1}}' \
     --display_data=true \
     --robot.move_mode="joint" \
     --policy.num_inference_steps=5 
@@ -231,7 +231,7 @@ lerobot-record \
   --dataset.push_to_hub=false \
   --policy.type=smolvla \
   --policy.pretrained_path=/home/user/result/smolvla/checkpoints/060000/pretrained_model \
-  --robot.cameras=--robot.cameras='{right: {"type": "opencv", "index_or_path": "/dev/video0", "width": 640, "height": 480, "fps": 30, "auto_white_balance": False, "white_balance_temperature": 5000, "auto_exposure": False, "exposure_value": 300, "gain": 1}}' \
+  --robot.cameras='{right: {"type": "opencv", "index_or_path": "/dev/video0", "width": 640, "height": 480, "fps": 30, "auto_white_balance": False, "white_balance_temperature": 5000, "auto_exposure": False, "exposure_value": 300, "gain": 1}}' \
   --display_data=true \
   --robot.move_mode="joint" 
 ```  
@@ -281,7 +281,7 @@ lerobot-record \
   --dataset.push_to_hub=false \
   --policy.type=pi0 \
   --policy.pretrained_path=/home/user/result/pi0/checkpoints/20000/pretrained_model \
-  --robot.cameras=--robot.cameras='{right: {"type": "opencv", "index_or_path": "/dev/video0", "width": 640, "height": 480, "fps": 30, "auto_white_balance": False, "white_balance_temperature": 5000, "auto_exposure": False, "exposure_value": 300, "gain": 1}}' \
+  --robot.cameras='{right: {"type": "opencv", "index_or_path": "/dev/video0", "width": 640, "height": 480, "fps": 30, "auto_white_balance": False, "white_balance_temperature": 5000, "auto_exposure": False, "exposure_value": 300, "gain": 1}}' \
   --display_data=true \
   --robot.move_mode="joint" 
 ```
@@ -331,7 +331,7 @@ lerobot-record \
   --dataset.push_to_hub=false \
   --policy.type=pi05 \
   --policy.pretrained_path=/home/user/result/pi05/checkpoints/020000/pretrained_model \
-  --robot.cameras=--robot.cameras='{right: {"type": "opencv", "index_or_path": "/dev/video0", "width": 640, "height": 480, "fps": 30, "auto_white_balance": False, "white_balance_temperature": 5000, "auto_exposure": False, "exposure_value": 300, "gain": 1}}' \
+  --robot.cameras='{right: {"type": "opencv", "index_or_path": "/dev/video0", "width": 640, "height": 480, "fps": 30, "auto_white_balance": False, "white_balance_temperature": 5000, "auto_exposure": False, "exposure_value": 300, "gain": 1}}' \
   --display_data=true \
   --robot.move_mode="joint" 
 ```
@@ -376,7 +376,102 @@ lerobot-record \
   --dataset.push_to_hub=false \
   --policy.type=wall_x \
   --policy.pretrained_path=/home/user/result/wall-oss/checkpoints/020000/pretrained_model \
-  --robot.cameras=--robot.cameras='{right: {"type": "opencv", "index_or_path": "/dev/video0", "width": 640, "height": 480, "fps": 30, "auto_white_balance": False, "white_balance_temperature": 5000, "auto_exposure": False, "exposure_value": 300, "gain": 1}}' \
+  --robot.cameras='{right: {"type": "opencv", "index_or_path": "/dev/video0", "width": 640, "height": 480, "fps": 30, "auto_white_balance": False, "white_balance_temperature": 5000, "auto_exposure": False, "exposure_value": 300, "gain": 1}}' \
   --display_data=true \
   --robot.move_mode="joint" 
 ``` 
+
+## D3 双臂数据采集
+
+D3 为双臂机型，机械臂类型为 `d3_follower`，遥操类型为 `d3_leader`。与 A3 的区别：
+* `--robot.addr` / `--teleop.addr` # 直接填控制器 IP（双臂共用一个控制器，默认端口 8090），不需要写成字典
+* `--robot.left_arm.enable_action` / `--robot.right_arm.enable_action` # 分臂使能，采集数据需要为 false，推理时保持默认 true
+* `--robot.cameras` # 相机设置，相机名称（left/top/right）务必和训练集保持一致
+* `--dataset.fps` # 采集帧率，需与训练、推理保持一致
+* `--dataset.episode_time_s` # 每条数据的录制时长（秒），默认60
+* `--dataset.reset_time_s` # 每条之间 reset 阶段的时长（秒），默认60
+* `--robot.enable_reset_collision_detection` # 回初始位置过程中开启碰撞检测（默认 true），回零完成自动关闭
+* `--robot.reset_collision_sensitivity` # 碰撞灵敏度 0~2，默认 1
+* `--robot.reset_timeout_s` # 回零超时时间（秒），超时判定为碰撞/受阻并中止，默认 15
+
+```
+lerobot-record \
+ --robot.type=d3_follower \
+ --robot.addr="10.42.0.101" \
+ --robot.move_mode="joint" \
+ --teleop.type=d3_leader \
+ --teleop.addr="10.42.0.101" \
+ --teleop.move_mode="joint" \
+ --dataset.repo_id=test/pick_and_place \
+ --dataset.num_episodes=1 \
+ --dataset.single_task="Pick and place." \
+ --dataset.push_to_hub=false \
+ --dataset.fps=20 \
+ --dataset.episode_time_s=100 \
+ --dataset.reset_time_s=100 \
+ --robot.left_arm.enable_action=false \
+ --robot.right_arm.enable_action=false \
+ --robot.cameras='{left: {type: "opencv", index_or_path: "/dev/video10", width: 640, height: 480, fps: 30, "fourcc": "MJPG", "backend": 200}, top: {type: "opencv", index_or_path: "/dev/video12", width: 640, height: 480, fps: 30, "fourcc": "MJPG", "backend": 200}, right: {type: "opencv", index_or_path: "/dev/video8", width: 640, height: 480, fps: 30, "fourcc": "MJPG", "backend": 200}}' \
+ --display_data=true
+```
+
+注（安全）：
+
+(1) 运行 `lerobot-record` / `lerobot-replay` 时，程序连接机械臂后会**先自动回 init 初始位置**（双臂 + 夹爪）。回零前请确认双臂运动范围内没有人员和障碍物，并手扶急停以防万一。
+
+(2) init 位置的关节数值硬编码在 `src/lerobot/robots/carm_d3/robot_d3.py` 的 `reset_to_initial_position()` 方法中（`init_joint_pos_left` / `init_joint_pos_right` 两个数组），如需更换初始位姿请修改这两组数值。
+
+(3) 回零过程默认开启碰撞检测（碰撞触发或超时未到位会中止并报错），相关参数见上面 `--robot.enable_reset_collision_detection` / `--robot.reset_collision_sensitivity` / `--robot.reset_timeout_s` 的说明。
+
+## D3 模型训练及其推理
+
+### ACT
+
+训练命令与 A3 一致，只需把 `--dataset.repo_id` 换成 D3 采集的数据集：
+
+```
+lerobot-train \
+  --policy.type=act \
+  --policy.push_to_hub=false \
+  --policy.optimizer_lr=1e-5 \
+  --policy.optimizer_lr_backbone=1e-5 \
+  --dataset.repo_id=test/pick_and_place \
+  --batch_size=8 \
+  --steps=100000 \
+  --output_dir=/home/user/result/act_d3 
+```
+
+推理命令，其中：
+* `--dataset.repo_id` #推理数据的路径，必须以 eval_ 开头
+* `--policy.pretrained_path` #已训练完成的模型的路径
+* `--policy.temporal_ensemble_coeff` #时序融合系数，开启后每步都重新推理，动作更平滑
+* `--policy.n_action_steps` #开启时序融合时必须为 1
+* `--dataset.fps` #需与训练数据集采集的 fps 保持一致
+
+```
+lerobot-record \
+ --robot.type=d3_follower \
+ --robot.addr="10.42.0.101" \
+ --robot.move_mode="joint" \
+ --policy.type=act \
+ --policy.pretrained_path=/home/user/result/act_d3/checkpoints/100000/pretrained_model \
+ --policy.temporal_ensemble_coeff=0.01 \
+ --policy.n_action_steps=1 \
+ --dataset.repo_id=eval/eval_d3_pick_and_place \
+ --dataset.single_task="Pick and place." \
+ --dataset.push_to_hub=false \
+ --dataset.fps=20 \
+ --robot.cameras='{left: {type: "opencv", index_or_path: "/dev/video10", width: 640, height: 480, fps: 30, "fourcc": "MJPG", "backend": 200}, top: {type: "opencv", index_or_path: "/dev/video12", width: 640, height: 480, fps: 30, "fourcc": "MJPG", "backend": 200}, right: {type: "opencv", index_or_path: "/dev/video8", width: 640, height: 480, fps: 30, "fourcc": "MJPG", "backend": 200}}' \
+ --display_data=true
+```
+
+## D3 数据回放
+
+```
+lerobot-replay \
+  --robot.type=d3_follower \
+  --robot.addr="10.42.0.101" \
+  --robot.move_mode="joint" \
+  --dataset.repo_id=test/pick_and_place \
+  --dataset.episode=0
+```

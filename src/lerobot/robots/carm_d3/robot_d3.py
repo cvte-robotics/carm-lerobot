@@ -48,11 +48,7 @@ class D3Robot(Robot):
 
         self.cameras = make_cameras_from_configs(config.cameras)
 
-        self.arm = carm.CArmDualBot(self.config.addr)
-        #self.arm = carm.CArmDualBot("10.42.0.101")
-        #time.sleep(1.0) 
-        self.arm.set_ready()
-        #time.sleep(1.0) 
+        self.arm = carm.CArmDualBot(self.config.addr) 
         
         # 统一调用 reset 方法回到初始位置（包含夹爪初始化）
         self.reset_to_initial_position()
@@ -66,18 +62,58 @@ class D3Robot(Robot):
         if self.arm is None:
             raise DeviceNotConnectedError(f"{self} is not connected.")
 
-        self.arm.set_left_gripper(0.08, 30)
-        self.arm.set_right_gripper(0.08, 30)
+        collision_enabled = False
+        if self.config.enable_reset_collision_detection:
+            # carm.CArmDualBot.set_collision_config returns 1 on success, -1 on failure.
+            ret = self.arm.set_collision_config(True, self.config.reset_collision_sensitivity)
+            if ret != 1:
+                raise RuntimeError(
+                    f"{self} failed to enable collision detection (ret={ret}); "
+                    "aborting reset to initial position for safety. "
+                    "Set enable_reset_collision_detection=False to reset without it."
+                )
+            collision_enabled = True
 
-        #init_joint_pos = [0.0] * NUM_JOINTS
-        #self.arm.move_left_joint(init_joint_pos)
-        #self.arm.move_right_joint(init_joint_pos)
-        init_joint_pos_left = [0.16603000462055206, 0.2518030107021332, -0.3152329921722412, -1.457669973373413, -1.3005000352859497, 0.10382000356912613, 0.20775499939918518]
-        init_joint_pos_right = [0.280472993850708, -0.264396995306015, 0.10122700035572052, -1.5077799558639526, 1.2919199466705322, 0.002346989931538701, -0.28149300813674927]
+        try:
+            self.arm.set_left_gripper(0.08, 30)
+            self.arm.set_right_gripper(0.08, 30)
 
-        self.arm.move_left_joint(init_joint_pos_left)
-        self.arm.move_right_joint(init_joint_pos_right)
-        time.sleep(0.5)
+            init_joint_pos_left =  [0.694617,0.381286,0.066099,-2.082256,0.345775,0.27219,0.080404]
+            init_joint_pos_right = [0.545583,-0.163983,-0.069244,-1.79916,-0.110393,0.02495,0.080657]
+            self.arm.move_left_joint(init_joint_pos_left)
+            self.arm.move_right_joint(init_joint_pos_right)
+            self._wait_until_reached(init_joint_pos_left, init_joint_pos_right)
+        finally:
+            if collision_enabled:
+                self.arm.set_collision_config(False)
+
+    def _wait_until_reached(
+        self,
+        target_left: list[float],
+        target_right: list[float],
+        tolerance: float = 0.10,
+        poll_period: float = 0.1,
+    ) -> None:
+        """Block until both arms reach the target joints; raise if the reset timeout expires.
+
+        A timeout usually means a collision stop (or an obstacle) prevented the
+        arms from reaching the initial position.
+        """
+        deadline = time.monotonic() + self.config.reset_timeout_s
+        while time.monotonic() < deadline:
+            left = self.arm.get_left_joint_pos()
+            right = self.arm.get_right_joint_pos()
+            left_ok = all(abs(cur - tgt) <= tolerance for cur, tgt in zip(left, target_left))
+            right_ok = all(abs(cur - tgt) <= tolerance for cur, tgt in zip(right, target_right))
+            if left_ok and right_ok:
+                return
+            time.sleep(poll_period)
+
+        raise RuntimeError(
+            f"{self} timed out after {self.config.reset_timeout_s:.1f}s waiting for arms "
+            "to reach the initial position. This may indicate a collision stop or an "
+            "obstacle; please check the arms before continuing."
+        )
 
     def _get_arm_cfg(self, side: str) -> ArmConfig:
         """Get the arm config for the given side."""

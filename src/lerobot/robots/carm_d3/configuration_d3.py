@@ -42,5 +42,11 @@ class D3RobotConfig(RobotConfig):
 
     move_mode: str = "joint"  # "joint", "pose", or "both"
 
+    # Enable controller-level collision detection only while resetting to the
+    # initial position; it is disabled again once the reset finishes.
+    enable_reset_collision_detection: bool = True
+    reset_collision_sensitivity: int = 1  # passed through to carm set_collision_config
+    reset_timeout_s: float = 15.0  # max wait for arms to reach the initial position
+
     left_arm: ArmConfig = field(default_factory=ArmConfig)
     right_arm: ArmConfig = field(default_factory=ArmConfig)
